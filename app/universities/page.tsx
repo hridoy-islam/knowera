@@ -1,39 +1,16 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { University, MapPin, Globe, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { courseSections, coursesTitle } from "./courses";
 
 export default function UniversitiesPage() {
-  const institutions = [
-     "Anglia Ruskin University",
-     "Aston University",
-     "Bangor University",
-     "Birmingham City University",
-     "Bournemouth University",
-     "Bloomsbury Institute London",
-     "Coventry University",
-     "De Montfort University",
-     "London Metropolitan University",
-     "London South Bank University",
-     "Middlesex University",
-     "Northumbria University",
-     "Nottingham Trent University",
-     "Regent College London",
-     "Teesside University",
-     "University College Birmingham",
-     "University for the Creative Arts",
-     "University of Bedfordshire",
-     "University of Dundee",
-     "University of East London",
-     "University of Greenwich",
-     "University of Hertfordshire",
-     "University of Law",
-     "University of Lancashire",
-     "University of Portsmouth",
-     "University of Sunderland (London Campus)",
-   ];
-
   return (
     <div className="min-h-screen bg-white">
       <Header />
@@ -55,21 +32,46 @@ At KnowEra, we partner with a wide range of reputable universities and
         </div>
       </section>
 
-      {/* Universities Grid */}
+      {/* Courses List */}
       <section className="py-16 md:py-20 bg-white">
-        <div className="container mx-auto px-6 md:px-8">
-          <div className="grid md:grid-cols-3 gap-6">
-            {institutions.map((institution, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg hover:border-[#D04418] border border-gray-200 transition-all"
-              >
-                <div className="flex items-start gap-3">
-                  <BookOpen className="w-6 h-6 text-[#25215C] flex-shrink-0 mt-1" />
-                  <p className="text-lg font-semibold text-gray-900">
-                    {institution}
-                  </p>
-                </div>
+        <div className="container mx-auto ">
+          <h2 className="text-3xl md:text-4xl font-black text-center text-gray-900 mb-12">
+            {coursesTitle}
+          </h2>
+
+          <div className="space-y-12">
+            {courseSections.map((section) => (
+              <div key={section.title}>
+                <h2 className="text-2xl font-bold text-[#25215C] mb-5">
+                  {section.title}
+                </h2>
+                <Accordion type="single" collapsible className="space-y-3">
+                  {section.courses.map((course) => (
+                    <AccordionItem
+                      key={course.title}
+                      value={course.title}
+                      className="bg-white rounded-xl border border-gray-200 px-5 data-[state=open]:border-[#D04418]"
+                    >
+                      <AccordionTrigger className="gap-4 text-lg font-semibold text-gray-900 hover:no-underline">
+                        {course.title}
+                      </AccordionTrigger>
+                      <AccordionContent className="space-y-4 text-base leading-relaxed text-gray-700">
+                        <div>
+                          <h4 className="font-bold text-gray-900 mb-1">
+                            About this Programme
+                          </h4>
+                          <p>{course.about}</p>
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-gray-900 mb-1">
+                            Why Study this Programme?
+                          </h4>
+                          <p>{course.why}</p>
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
               </div>
             ))}
           </div>
@@ -80,10 +82,11 @@ At KnowEra, we partner with a wide range of reputable universities and
       <section className="py-20 bg-gradient-to-r-knowera-reverse text-white">
         <div className="container mx-auto px-4 text-center max-w-4xl">
           <h2 className="text-4xl font-black mb-6">
-           Explore Our Partner Institutions
+           Need Help Choosing a Course?
           </h2>
           <p className="text-xl opacity-90 mb-8">
-            Find the perfect university or college that matches your academic goals
+            Our expert advisors can help you find the perfect program that aligns
+            with your career goals.
           </p>
           <Button className="bg-white text-knowera-blue-text hover:bg-gray-100 font-bold px-8 py-4 rounded-full transition-all duration-300">
             <Link href="/book-consultation">Get More Information</Link>
