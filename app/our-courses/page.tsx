@@ -20,15 +20,17 @@ export default function UniversitiesPage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,hsla(var(--knowera-blue),0.1),transparent_50%)]"></div>
         <div className="container mx-auto px-4 relative z-10 text-center max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-black mb-6">
-            <span className="text-gray-900">Our Partner </span>
-            <span className="text-gradient-knowera">Universities</span>
+            <span className="text-gradient-knowera">Our Courses </span>
           </h1>
-          <p className="text-xl md:text-2xl text-gray-600 leading-relaxed">
-At KnowEra, we partner with a wide range of reputable universities and
-            colleges across the UK to provide students with high-quality
-            education and opportunities. Our partnerships ensure that students
-            have access to a variety of programs, expert faculty, and excellent
-            facilities.          </p>
+          <p className="text-xl md:text-2xl text-gray-800 leading-relaxed">
+            At KnowEra, we offer a diverse range of courses designed to help
+            students achieve their academic and career aspirations. Whether
+            you're looking to develop new skills, pursue higher education, or
+            advance your professional journey, our carefully selected courses
+            provide valuable learning opportunities. Explore a variety of
+            subjects, discover the right pathway for your future, and take the
+            next step towards achieving your goals with KnowEra.{" "}
+          </p>
         </div>
       </section>
 
@@ -82,11 +84,11 @@ At KnowEra, we partner with a wide range of reputable universities and
       <section className="py-20 bg-gradient-to-r-knowera-reverse text-white">
         <div className="container mx-auto px-4 text-center max-w-4xl">
           <h2 className="text-4xl font-black mb-6">
-           Need Help Choosing a Course?
+            Need Help Choosing a Course?
           </h2>
           <p className="text-xl opacity-90 mb-8">
-            Our expert advisors can help you find the perfect program that aligns
-            with your career goals.
+            Our expert advisors can help you find the perfect program that
+            aligns with your career goals.
           </p>
           <Button className="bg-white text-knowera-blue-text hover:bg-gray-100 font-bold px-8 py-4 rounded-full transition-all duration-300">
             <Link href="/book-consultation">Get More Information</Link>

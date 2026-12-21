@@ -12,7 +12,7 @@ export default function Header() {
     { name: "Home", href: "/" },
     { name: "Why KnowEra", href: "/why-know-era" },
     { name: "Our Services", href: "/services" },
-    { name: "Universities", href: "/universities" },
+    { name: "Our Courses", href: "/our-courses" },
     { name: "Resources", href: "/resources" },
     { name: "Contact Us", href: "/contact" },
   ];
